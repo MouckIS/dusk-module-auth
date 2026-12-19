@@ -132,7 +132,7 @@ public class TenantController extends CruxBaseController {
     @GetMapping("{tenantId}/user/list")
     @Operation(summary = "获取指定租户用户列表")
     @Parameters({@Parameter(name = "filter", description = "模糊查找[姓名、账号、电子邮箱、手机号、角色名]")})
-    public PagedResultDto<UserListDto> getTenantUserList(@PathVariable Long tenantId, String filter, PagedAndSortedInputDto pageReq) {
+    public PagedResultDto<UserListDto> getTenantUserList(@PathVariable("tenantId") Long tenantId, String filter, PagedAndSortedInputDto pageReq) {
         GetUsersInput input = new GetUsersInput();
         BeanUtils.copyProperties(pageReq, input);
         input.setFilter(filter);
@@ -153,8 +153,8 @@ public class TenantController extends CruxBaseController {
     @PostMapping("host/impersonation")
     @Operation(summary = "宿主以租户用户登录")
     @Authorize(TenantAuthProvider.PAGES_TENANTS_IMPERSONATION)
-    public String hostTenantImpersonation(@Parameter(description = "租户ID", required = true) @RequestParam @NotNull(message = "租户ID不能为空") Long tenantId,
-                                          @Parameter(description = "租户用户ID", required = true) @RequestParam @NotNull(message = "租户用户ID不能为空") Long userId) {
+    public String hostTenantImpersonation(@Parameter(description = "租户ID", required = true) @RequestParam("tenantId") @NotNull(message = "租户ID不能为空") Long tenantId,
+                                          @Parameter(description = "租户用户ID", required = true) @RequestParam("userId") @NotNull(message = "租户用户ID不能为空") Long userId) {
         Long hostUserId = LoginUserIdContextHolder.getUserId();
         TenantContextHolder.setTenantId(tenantId);
         try {
@@ -170,7 +170,7 @@ public class TenantController extends CruxBaseController {
 
     @PostMapping("host/impersonation-other")
     @Operation(summary = "宿主以租户用户登录时-切换至其他用户登录")
-    public String hostTenantImpersonationOther(@Parameter(description = "租户用户ID", required = true) @RequestParam @NotNull(message = "租户用户ID不能为空") Long userId) {
+    public String hostTenantImpersonationOther(@Parameter(description = "租户用户ID", required = true) @RequestParam("userId") @NotNull(message = "租户用户ID不能为空") Long userId) {
         UserContext context = getCurrentUser();
         if (context.isHostImpersonation()) {
             User user = userService.getUserById(userId);
@@ -203,8 +203,8 @@ public class TenantController extends CruxBaseController {
     @PostMapping("host/change-password")
     @Operation(summary = "宿主修改租户管理员密码")
     @Authorize(TenantAuthProvider.PAGES_TENANTS_CHANGEPASSWORD)
-    public void changeTenantAdminPasswordByHost(@Parameter(description = "租户ID", required = true) @RequestParam @NotNull(message = "租户ID不能为空") Long tenantId,
-                                                @Parameter(description = "租户管理员重置密码", required = true) @RequestParam @NotNull(message = "密码不能为空") String newPwd) {
+    public void changeTenantAdminPasswordByHost(@Parameter(description = "租户ID", required = true) @RequestParam("tenantId") @NotNull(message = "租户ID不能为空") Long tenantId,
+                                                @Parameter(description = "租户管理员重置密码", required = true) @RequestParam("newPwd") @NotNull(message = "密码不能为空") String newPwd) {
         userService.changeAdminPasswordByHost(tenantId, newPwd);
     }
 }

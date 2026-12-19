@@ -54,7 +54,7 @@ public class AuditLogController extends CruxBaseController {
     @GetMapping("/{id}")
     @Operation(summary = "审计日志详情")
     @Authorize(AuditLogAuthProvider.PAGES_ADMINISTRATION_AUDITLOGS)
-    public AuditLogDetailDto detail(@PathVariable Long id) {
+    public AuditLogDetailDto detail(@PathVariable("id") Long id) {
         return auditLogService.getAuditLogDetail(id);
     }
 

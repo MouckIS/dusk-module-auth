@@ -50,7 +50,7 @@ public class StationController extends CruxBaseController {
     @PostMapping("deleteStation/{id}")
     @Operation(summary = "删除厂站")
     @Authorize(StationAuthProvider.PAGES_ADMINISTRATION_STATION_MANAGE_STATION)
-    public void deleteOrganizationUnit(@Valid @PathVariable Long id) {
+    public void deleteOrganizationUnit(@Valid @PathVariable("id") Long id) {
         stationService.deleteById(id);
     }
 

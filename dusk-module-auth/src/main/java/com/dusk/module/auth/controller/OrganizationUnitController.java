@@ -173,7 +173,7 @@ public class OrganizationUnitController extends CruxBaseController {
     @Operation(summary = "设置厂站可用/不可用")
     @PostMapping("setStationEnabled/{id}")
     @Authorize(OrganizationUnitAuthProvider.PAGES_ADMINISTRATION_ORGANIZATIONUNITS_STATION_ENABLED)
-    public void setStationEnabled(@Valid @PathVariable Long id, boolean enabled) {
+    public void setStationEnabled(@Valid @PathVariable("id") Long id, boolean enabled) {
         organizationUnitService.setStationEnabled(id, enabled);
     }
 

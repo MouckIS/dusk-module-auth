@@ -37,8 +37,8 @@ public class MobileLoginController extends CruxBaseController {
     @PostMapping("/login")
     @AllowAnonymous
     @Operation(summary = "手机登录")
-    public List<MobileUserDto> login(@RequestParam @Parameter(description = "手机号", required = true) String mobile,
-                                     @RequestParam @Parameter(description = "验证码", required = true) String captcha) {
+    public List<MobileUserDto> login(@RequestParam("mobile") @Parameter(description = "手机号", required = true) String mobile,
+                                     @RequestParam("captcha") @Parameter(description = "验证码", required = true) String captcha) {
         return mobileLoginService.login(mobile, captcha);
     }
 }

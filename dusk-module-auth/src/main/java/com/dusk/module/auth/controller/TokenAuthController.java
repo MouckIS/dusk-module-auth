@@ -85,14 +85,14 @@ public class TokenAuthController extends CruxBaseController {
     @GetMapping(value = "scan-code/token/{key}")
     @IgnoreResponseAdvice
     @Operation(summary = "获取扫码登陆的key对应的token，可能不存在key的情况 code为1001")
-    public BaseApiResult<String> getScanCodeToken(@PathVariable String key) {
+    public BaseApiResult<String> getScanCodeToken(@PathVariable("key") String key) {
         return scanCodeLoginService.getToken(key);
     }
 
     @GetMapping(value = "scan-code/login/{key}")
     @IgnoreResponseAdvice
     @Operation(summary = "对指定的key执行扫码登陆，目前是1年的token")
-    public void scanCodeLogin(@PathVariable String key) {
+    public void scanCodeLogin(@PathVariable("key") String key) {
         scanCodeLoginService.login(key);
     }
 
