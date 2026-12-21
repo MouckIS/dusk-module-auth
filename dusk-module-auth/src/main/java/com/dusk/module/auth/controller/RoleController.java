@@ -103,7 +103,7 @@ public class RoleController extends CruxBaseController {
 
     @Operation(summary = "导出角色")
     @GetMapping("export/{id}")
-    public void exportRole(@Parameter(description = "角色ID") @PathVariable long id, HttpServletResponse response) throws IOException {
+    public void exportRole(@Parameter(description = "角色ID") @PathVariable("id") long id, HttpServletResponse response) throws IOException {
         response.setContentType("application/vnd.ms-excel;charset=utf-8");
         response.setCharacterEncoding("utf-8");
         String fileName = URLEncoder.encode("角色信息导出", StandardCharsets.UTF_8).replaceAll("\\+", "%20");

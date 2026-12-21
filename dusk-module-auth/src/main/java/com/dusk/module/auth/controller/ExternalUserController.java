@@ -49,7 +49,7 @@ public class ExternalUserController extends CruxBaseController {
 
     @Operation(summary = "获取外单位用户信息用于编辑")
     @GetMapping("/getExternalUserEditInfo/{userId}")
-    public GetExternalUserEditOutput getExternalUserEditInfo(@PathVariable Long userId) {
+    public GetExternalUserEditOutput getExternalUserEditInfo(@PathVariable("userId") Long userId) {
         return userService.getExternalUserEditInfo(userId);
     }
 

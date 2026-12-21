@@ -102,7 +102,7 @@ public class UserController extends CruxBaseController {
 
     @Operation(summary = "获取当前用户个人信息")
     @GetMapping(value = "/getInfo/{id}")
-    public GetUserInfoOutput getPersonalInfo(@PathVariable Long id) {
+    public GetUserInfoOutput getPersonalInfo(@PathVariable("id") Long id) {
         return userService.getUserInfo(id);
     }
 
@@ -227,25 +227,25 @@ public class UserController extends CruxBaseController {
     @GetMapping("pwd/forget/mobile/captcha")
     @Operation(summary = "忘记密码通过手机号获取重置密码验证码")
     @AllowAnonymous
-    public void getForgetPwdCaptchaByMobile(@Parameter(description = "用户名", required = true) @RequestParam @NotBlank(message = "用户名不能为空") String userName,
-                                            @Parameter(description = "手机号", required = true) @RequestParam @NotBlank(message = "手机号不能为空") String mobile) {
+    public void getForgetPwdCaptchaByMobile(@Parameter(description = "用户名", required = true) @RequestParam("userName") @NotBlank(message = "用户名不能为空") String userName,
+                                            @Parameter(description = "手机号", required = true) @RequestParam("mobile") @NotBlank(message = "手机号不能为空") String mobile) {
         userService.getForgetPwdCaptchaByMobile(userName, mobile);
     }
 
     @GetMapping("pwd/forget/email/captcha")
     @Operation(summary = "忘记密码通过邮箱获取重置密码验证码")
     @AllowAnonymous
-    public void getForgetPwdCaptchaByEmail(@Parameter(description = "用户名", required = true) @RequestParam @NotBlank(message = "用户名不能为空") String userName,
-                                           @Parameter(description = "邮箱", required = true) @RequestParam @NotBlank(message = "邮箱不能为空") String email) {
+    public void getForgetPwdCaptchaByEmail(@Parameter(description = "用户名", required = true) @RequestParam("userName") @NotBlank(message = "用户名不能为空") String userName,
+                                           @Parameter(description = "邮箱", required = true) @RequestParam("email") @NotBlank(message = "邮箱不能为空") String email) {
         userService.getForgetPwdCaptchaByEmail(userName, email);
     }
 
     @PostMapping("pwd/reset/captcha")
     @Operation(summary = "通过验证码重置密码")
     @AllowAnonymous
-    public void resetPwdWithCaptcha(@Parameter(description = "用户名", required = true) @RequestParam @NotBlank(message = "用户名不能为空") String userName,
-                                    @Parameter(description = "新密码", required = true) @RequestParam @NotBlank(message = "密码不能为空") String pwd,
-                                    @Parameter(description = "验证码", required = true) @RequestParam @NotBlank(message = "验证码不能为空") String captcha) {
+    public void resetPwdWithCaptcha(@Parameter(description = "用户名", required = true) @RequestParam("userName") @NotBlank(message = "用户名不能为空") String userName,
+                                    @Parameter(description = "新密码", required = true) @RequestParam("pwd") @NotBlank(message = "密码不能为空") String pwd,
+                                    @Parameter(description = "验证码", required = true) @RequestParam("captcha") @NotBlank(message = "验证码不能为空") String captcha) {
         userService.resetPwdWithCaptcha(userName, pwd, captcha);
     }
 

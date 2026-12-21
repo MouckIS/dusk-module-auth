@@ -46,7 +46,7 @@ public class RebindApprovalController {
     @Operation(summary = "批准换绑待办")
     @PostMapping("/{id}:approve")
     @AllowAnonymous
-    public ResponseEntity<Object> approve(@PathVariable Long id,
+    public ResponseEntity<Object> approve(@PathVariable("id") Long id,
                                           @RequestBody(required = false) DecisionInput input,
                                           @RequestHeader HttpHeaders headers,
                                           @RequestHeader(value = "X-Operator", required = false) String operator) {
@@ -64,7 +64,7 @@ public class RebindApprovalController {
     @Operation(summary = "拒绝换绑待办")
     @PostMapping("/{id}:reject")
     @AllowAnonymous
-    public ResponseEntity<Object> reject(@PathVariable Long id,
+    public ResponseEntity<Object> reject(@PathVariable("id") Long id,
                                          @RequestBody(required = false) DecisionInput input,
                                          @RequestHeader HttpHeaders headers,
                                          @RequestHeader(value = "X-Operator", required = false) String operator) {

@@ -59,7 +59,7 @@ public class SubscribableEditionController extends CruxBaseController {
 
     @GetMapping("export/{id}")
     @Operation(summary = "导出版本")
-    public void exportEdition(@PathVariable Long id, HttpServletResponse response) throws Exception {
+    public void exportEdition(@PathVariable("id") Long id, HttpServletResponse response) throws Exception {
         response.setContentType("application/vnd.ms-excel;charset=utf-8");
         response.setCharacterEncoding("utf-8");
         String fileName = URLEncoder.encode("版本信息导出", StandardCharsets.UTF_8).replaceAll("\\+", "%20");
@@ -127,9 +127,9 @@ public class SubscribableEditionController extends CruxBaseController {
     @GetMapping("getEditionComboboxItems")
     @Operation(summary = "获取版本选择列表")
     public List<SubscribableEditionComboboxItemDto> getEditionComboboxItems(
-            @RequestParam(required = false) String selectedEditionId,
-            @RequestParam(defaultValue = "false") Boolean addAllItem,
-            @RequestParam(defaultValue = "false") Boolean onlyFreeItems) {
+            @RequestParam(value = "selectedEditionId", required = false) String selectedEditionId,
+            @RequestParam(value = "addAllItem", defaultValue = "false") Boolean addAllItem,
+            @RequestParam(value = "onlyFreeItems", defaultValue = "false") Boolean onlyFreeItems) {
         var editions = editionService.findAll();
         var subscribableEditions = editions.stream()
                 .filter(e -> !onlyFreeItems || e.isFree())

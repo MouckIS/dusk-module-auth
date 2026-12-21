@@ -32,7 +32,7 @@ public class TodoController extends CruxBaseController {
 
     @PostMapping("/ignore/{id}")
     @Operation(summary = "忽略待办")
-    public void ignore(@PathVariable Long id) {
+    public void ignore(@PathVariable("id") Long id) {
         toDoService.ignoreTodo(id);
     }
 
@@ -44,7 +44,7 @@ public class TodoController extends CruxBaseController {
 
     @PostMapping("/read/{id}")
     @Operation(summary = "打开待办")
-    public void read(@PathVariable Long id) {
+    public void read(@PathVariable("id") Long id) {
         toDoService.read(id);
     }
 

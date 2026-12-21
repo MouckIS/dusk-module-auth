@@ -51,14 +51,14 @@ public class DashBoardModuleController extends CruxBaseController {
 
     @GetMapping("moduleDetail/{id}")
     @Operation(summary = "获取模块详细信息")
-    public ModuleDetailDto moduleDetail(@PathVariable Long id) {
+    public ModuleDetailDto moduleDetail(@PathVariable("id") Long id) {
         return moduleService.moduleDetail(id);
     }
 
     @DeleteMapping("removeModule/{id}")
     @Operation(summary = "删除模块")
     @Authorize(DashBoardAuthProvider.PAGES_DASHBOARD_THEME_MODULE_DELETE)
-    public void removeModule(@PathVariable Long id) {
+    public void removeModule(@PathVariable("id") Long id) {
         moduleService.deleteModule(id);
     }
 
@@ -80,7 +80,7 @@ public class DashBoardModuleController extends CruxBaseController {
     @DeleteMapping("removeModuleItem/{id}")
     @Operation(summary = "删除统计项")
     @Authorize(DashBoardAuthProvider.PAGES_DASHBOARD_THEME_MODULE_EDIT)
-    public void removeModuleItem(@PathVariable Long id) {
+    public void removeModuleItem(@PathVariable("id") Long id) {
         moduleService.removeModuleItem(id);
     }
 

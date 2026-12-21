@@ -44,14 +44,14 @@ public class DashBoardController extends CruxBaseController {
 
     @GetMapping("/themeDetail/{id}")
     @Operation(summary = "主题详情")
-    public ThemeDetailDto themeDetail(@PathVariable Long id) {
+    public ThemeDetailDto themeDetail(@PathVariable("id") Long id) {
         return service.themeDetail(id);
     }
 
     @DeleteMapping("/removeTheme/{id}")
     @Operation(summary = "删除主题")
     @Authorize(DashBoardAuthProvider.PAGES_DASHBOARD_THEME_DELETE)
-    public void removeTheme(@PathVariable Long id) {
+    public void removeTheme(@PathVariable("id") Long id) {
         service.removeTheme(id);
     }
 
@@ -64,14 +64,14 @@ public class DashBoardController extends CruxBaseController {
 
     @GetMapping("/classify/{id}")
     @Operation(summary = "栏目详情")
-    public ClassifyDetailDto classifyDetail(@PathVariable Long id) {
+    public ClassifyDetailDto classifyDetail(@PathVariable("id") Long id) {
         return service.classifyDetail(id);
     }
 
     @DeleteMapping("/removeClassify/{id}")
     @Operation(summary = "删除栏目")
     @Authorize(DashBoardAuthProvider.PAGES_DASHBOARD_THEME_EDIT)
-    public void removeClassify(@PathVariable Long id) {
+    public void removeClassify(@PathVariable("id") Long id) {
         service.removeClassify(id);
     }
 
@@ -92,19 +92,19 @@ public class DashBoardController extends CruxBaseController {
 
     @GetMapping("/dashBoardTheme/{userId}")
     @Operation(summary = "根据UserId获取主题列表")
-    public List<ThemeListDto> getDashBoardThemeByUserId(@PathVariable Long userId) {
+    public List<ThemeListDto> getDashBoardThemeByUserId(@PathVariable("userId") Long userId) {
         return service.getDashBoardThemeByUserId(userId);
     }
 
     @GetMapping("/dashBoardThemeUser/{themeId}")
     @Operation(summary = "根据主题已授权的角色列表")
-    public List<RoleSimpleDto> getDashBoardThemeUser(@PathVariable Long themeId) {
+    public List<RoleSimpleDto> getDashBoardThemeUser(@PathVariable("themeId") Long themeId) {
         return service.getDashBoardThemeUser(themeId);
     }
 
     @GetMapping("/mainDashBoard/{userId}")
     @Operation(summary = "获取用户首页大屏")
-    public UserMainDashBoardDto getUserMainDashBoard(@PathVariable Long userId) {
+    public UserMainDashBoardDto getUserMainDashBoard(@PathVariable("userId") Long userId) {
         return service.getUserMainDashBoard(userId);
     }
 
