@@ -114,12 +114,13 @@ com/dusk/module/auth/
 
 ## 7. 数据库与迁移
 
-- 脚本目录：`src/main/resources/db/migration/`，当前为 `V1`~`V18`（缺 V7/V11）+ 30 余个 `R__` 可重复脚本。
+- 脚本目录：`src/main/resources/db/migration/`，已合并为单一基线脚本 `V1__init_auth.sql`
+  （包含原 `V1`~`V18` 与全部 `R__` 脚本的最终结构）。
 - 历史表：`flyway_schema_history_auth`。
 - dev 下 `spring.flyway.enabled=false`；schema 变更新增 `V19__...sql` 或 `R__...sql`，禁止修改已执行脚本。
 - 关键表：`sys_user`、`sys_role`、`sys_tenant`、`sys_organization_unit`、`sys_station`、`grant_permission`、
-  `tenant_permission`、`sys_feature_value`、`sys_setting`、`audit_log`、`sys_user_login_log`、`sys_serial_no`、
-  `sys_user_fingerprint`、`sys_todo*`、`sys_dashboard*`。
+  `tenant_permission`、`sys_feature_value`、`sys_setting`、`audit_log`、`sys_user_login_log`、
+  `sys_user_fingerprint`、`sys_todo*`、`sys_dashboard*`、`sys_data_dimension*`。
 
 ## 8. 常见陷阱
 
