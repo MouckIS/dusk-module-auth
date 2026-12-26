@@ -107,11 +107,11 @@ mvn -s settings.xml test
 
 ## 数据库
 
-- 迁移脚本：`dusk-module-auth/src/main/resources/db/migration/`（`V1`~`V18` 版本脚本 + `R__` 可重复脚本）。
+- 迁移脚本：`dusk-module-auth/src/main/resources/db/migration/`（单一基线脚本 `V1__init_auth.sql`）。
 - 历史表：`flyway_schema_history_auth`。
 - 主要表：`sys_user`、`sys_role`、`sys_tenant`、`sys_organization_unit`、`sys_station`、`grant_permission`、
-  `tenant_permission`、`sys_feature_value`、`sys_setting`、`audit_log`、`sys_user_login_log`、`sys_serial_no`、
-  `sys_user_fingerprint`、`sys_todo*`、`sys_dashboard*`。
+  `tenant_permission`、`sys_feature_value`、`sys_setting`、`audit_log`、`sys_user_login_log`、
+  `sys_user_fingerprint`、`sys_todo*`、`sys_dashboard*`、`sys_data_dimension*`。
 - 菜单与权限为 **常量树 + 授权关系表**，没有独立的权限实体表；动态菜单数据在 metadata 服务。
 
 ## 对外 RPC
@@ -159,7 +159,7 @@ Dubbo 扫描包：`com.dusk.module.auth.service`。
 - **套餐权限变更**：修改 `TenantPermission` 后会推进受影响租户下所有角色的 `permissionVersion` 并发出
   `PERMISSION_CHANGED`；修改用户角色/状态会推进 `subjectVersion` 并发出 `SUBJECT_CHANGED`。
 
-迁移脚本：`db/migration/R__202610250001_authz_revision_and_rebind.sql`（幂等，dev 下需手动执行）。
+迁移脚本：`db/migration/V1__init_auth.sql`（已合并为单一基线，含权限注册中心与 Outbox 表；dev 下需手动执行）。
 
 ## License
 
